@@ -1,0 +1,12 @@
+# Keep private experiments and machine state outside the public payload.
+work/
+outputs/
+evidence/
+experiments/
+.env
+.env.*
+*.log
+*.jsonl
+__pycache__/
+.DS_Store
+Thumbs.db
