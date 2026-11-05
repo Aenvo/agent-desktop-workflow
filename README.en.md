@@ -81,6 +81,32 @@ and verify that the file was saved successfully.
 
 Hosts with explicit skill invocation can also use `$agent-desktop-workflow`.
 
+### 3. Check and update the skill
+
+Send this prompt to your agent to check the project repository for updates:
+
+```text
+Check agent-desktop-workflow for updates using its project repository:
+https://github.com/Aenvo/agent-desktop-workflow
+Compare the local installation with the remote content. Report versions,
+changes, and local modifications. Only check; do not change files.
+```
+
+When the conversation already identifies this skill, "check for updates" is enough. If the target is unclear, first establish which application or skill the request concerns.
+
+To install an update, send:
+
+```text
+Update agent-desktop-workflow and preserve existing customizations.
+Report the source version, installation location, and discovery results.
+```
+
+Checks prefer the latest published, non-prerelease Release. Without one, they compare the default branch and report its commit. File contents are compared even when version numbers match; older installations without a version are reported as unversioned. Network failures or missing information are reported as incomplete checks, not as proof that no update exists.
+
+Updates follow the existing installation method: use recorded manager provenance when available, or update the relevant manual-copy directory with a recoverable copy and retained customizations. This entrypoint maintains the skill itself; ask separately to upgrade the agent-desktop CLI. Ordinary desktop tasks do not trigger background update checks.
+
+The detailed workflow lives in the on-demand [update module](agent-desktop-workflow/references/updates.md), with only a short route in `SKILL.md`.
+
 ## What it asks the agent to check
 
 The upstream tool already provides scoped observation, semantic actions, and retry guidance. This skill brings environment discovery, route selection, result verification, and failure recovery into a reusable workflow for the agent to follow throughout a task.
@@ -110,7 +136,7 @@ Computer Use is an optional supplement for a concrete capability gap. CDP also n
 ## Requirements and validation scope
 
 - **Portable across hosts, with setup checks.** The skill uses Markdown and CLI commands; `agents/openai.yaml` is optional Codex UI metadata. Each host determines how skills are loaded, so confirm discovery in the target environment.
-- **No additional runtime dependencies in the skill itself.** The core consists of four text files and a 59-line `SKILL.md` entrypoint, with two references read as needed. Use still requires agent-desktop, host capabilities, and the relevant system permissions.
+- **No additional runtime dependencies in the skill itself.** The core consists of five text files, with a short entrypoint and three references covering runtime details, visual work, and updates, read as needed. Desktop operation still requires agent-desktop, host capabilities, and the relevant system permissions.
 - **Environment details are resolved at runtime.** CLI, app, window, session, and temporary file locations are not fixed to one machine's paths. Check the prerequisites again when moving to another machine.
 - **Canvas still has limits.** Raw coordinate input applies only to a scene with established window identity and coordinate mapping. It does not add Canvas semantics or guarantee access to arbitrary custom-rendered interfaces.
 - **Validation is currently limited.** Local experiments used Windows and agent-desktop `1.1.0`. They did not cover macOS, Linux, multiple displays, or other scaling combinations, and establish no general success rate or token savings.

@@ -1,4 +1,4 @@
 interface:
   display_name: "Agent Desktop Workflow"
-  short_description: "Semantic actions, visual fallback, verified outcomes"
-  default_prompt: "Use $agent-desktop-workflow to inspect the target desktop app, perform the requested task, and verify the result."
+  short_description: "Desktop actions, verification, and skill updates"
+  default_prompt: "Use $agent-desktop-workflow to perform the requested desktop task or check this skill for updates, and verify the result."

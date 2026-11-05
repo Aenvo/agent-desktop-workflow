@@ -1,11 +1,16 @@
 ---
 name: agent-desktop-workflow
-description: Operate desktop apps with agent-desktop using semantic controls, lightweight visual fallback, and verified outcomes. Use for GUI tasks; excludes CLI installation and host configuration.
+description: Operate desktop apps with agent-desktop using semantic actions, visual fallback, and result checks. Use for GUI tasks or checking/updating this skill; excludes CLI installation and host configuration.
+metadata:
+  version: "0.1.0"
+  source: "https://github.com/Aenvo/agent-desktop-workflow"
 ---
 
 # agent-desktop workflow
 
 Use `agent-desktop` to read desktop accessibility trees and act on their controls. The CLI returns JSON and qualified element refs. You own the observe, act, and verify loop.
+
+For checking or updating this skill, read [updates.md](references/updates.md) before desktop initialization. A contextual "check for updates" is read-only and targets this skill; ordinary desktop tasks do not check for updates.
 
 ## Start in the current environment
 
