@@ -9,12 +9,12 @@ Read only the section relevant to the current obstacle. Confirm command flags th
 | `complete: false`, truncation, or identity unproven | Narrow the observation scope or raise its time budget, then obtain a complete identity check before acting |
 | Boundary containers have `children_count` | Drill with `snapshot --root` or adjust depth |
 | A fresh Chromium/Electron read exposes only a small shell | Follow the installed platform guide for accessibility settling and take a fresh snapshot with an appropriate budget |
-| Window metadata confirms minimization, sometimes with coordinates near `-32000` on Windows | Restore the intended window, then take a fresh snapshot |
+| Window metadata confirms minimization, sometimes with coordinates near `-32000` on Windows | Apply the installed platform guide's restore rules, then take a fresh snapshot |
 | The platform guide identifies occlusion during accessibility settling | Make the target visible within the task's focus authorization, then observe again |
 | Interactive-only output loses labels or row context | Read that region with static text included |
 | Identical controls remain ambiguous in a complete observation | Select a semantically unique route or an already-authorized supported physical/visual route |
 
-Read only the needed bundled reference, such as `agent-desktop skills get desktop commands-observation` or `agent-desktop skills get windows chromium-and-electron`, when the installed skill list provides it. Use returned evidence to distinguish settling, depth limits, and absent accessibility exposure. A longer wait addresses settling, while drill-down addresses depth.
+Read the relevant sections of the installed desktop and platform guides. Use `agent-desktop skills list` to discover optional references for the installed version. A longer wait addresses settling, while drill-down addresses depth.
 
 Apply `Recover from evidence` in [../SKILL.md](../SKILL.md) across these branches. Set observation timeouts for the expected initialization period within any task deadline. For explicit monitoring, follow the user's completion condition and a suitable poll interval, retaining the failure record across polls.
 
@@ -34,9 +34,9 @@ Client installation and persistent connection setup require authorization coveri
 
 ## Images, coordinates, and Canvas
 
-Prefer semantic alternatives such as a layer panel when they identify the intended object. For visual targeting, start with an `agent-desktop` window screenshot and the host's image reader. When the installed version and platform permit the needed physical input, use the CLI's headed gesture, such as `--headed mouse-click --xy X,Y`, within the user's authorization. Computer Use or another compatible visual tool is an optional supplement for a concrete capability gap.
+Prefer semantic alternatives such as a layer panel when they identify the intended object. For visual targeting, start with an `agent-desktop` window screenshot and the host's image reader. For a user-requested physical action supported by the installed platform guide, use the CLI's headed gesture, such as `--headed mouse-click --xy X,Y`. Computer Use or another compatible visual tool is an optional supplement for a concrete capability gap.
 
-Keep the installed guide's support limits. For example, v1.1.0 Windows troubleshooting lists fully custom-rendered UI as out of scope for its accessibility workflow. Raw coordinate input can be evaluated and verified in a specific scene; it does not restore missing semantics or establish general Canvas support. A screenshot alone proves no interaction capability. Reject a capture that disagrees with the intended visible scene before selecting coordinates.
+Custom-rendered controls may have no accessibility exposure. Verify coordinate input against the application's response in the specific scene. Reject a capture that disagrees with the intended visible scene before selecting coordinates.
 
 For screenshot verification, obtain a task-local image through a documented screenshot command and open it with the current host's image-reading capability. An image path or base64 string becomes visual evidence only after the host has actually displayed or interpreted its pixels. If that capability is unavailable, use accessible state or task output for verification and report the remaining gap.
 
